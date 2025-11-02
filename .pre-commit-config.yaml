@@ -1,0 +1,13 @@
+# Pre-commit hooks for code quality
+# Runs automatically before each commit
+# To skip: git commit --no-verify
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v6.0.0
+    hooks:
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: check-yaml
+      - id: check-json
+        exclude: '\.vscode/.*\.json$' # VS Code uses JSONC (allows comments/trailing commas)
+      - id: check-merge-conflict
